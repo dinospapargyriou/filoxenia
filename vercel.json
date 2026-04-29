@@ -10,6 +10,13 @@
           "value": "GR"
         }
       ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
       "destination": "/el/",
       "permanent": false
     },
@@ -20,6 +27,13 @@
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "GR"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
         }
       ],
       "destination": "/el/",
