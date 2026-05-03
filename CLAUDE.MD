@@ -1,6 +1,6 @@
-# Filoxenia Repo Notes
+# Philoxenia Repo Notes
 
-This is a static Filoxenia landing page.
+This is a static Philoxenia landing page.
 
 - `index.html` is the default English page.
 - `el/index.html` is the Greek page.
