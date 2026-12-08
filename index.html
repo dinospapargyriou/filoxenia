@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Roboto:ital,wght@0,100;0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@125,900&family=Roboto:ital,wght@0,100;0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&display=swap" rel="stylesheet" />
 
   <style>
   /* ─── TOKENS ──────────────────────────────────────────────────── */
@@ -48,7 +48,7 @@
     --font-serif:   "Roboto", "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
     --font-sans:    "Roboto", "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
     --font-mono:    'JetBrains Mono', 'Courier New', monospace;
-    --font-stat:    "Sofia Sans Extra Condensed", "Roboto Flex", "Roboto", sans-serif;
+    --font-stat:    "Archivo", "Roboto Flex", "Roboto", sans-serif;
 
     --r: 8px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -634,20 +634,30 @@
   .stat-row:nth-last-child(-n+2) { border-bottom: none; }
   .stat-num {
     font-family: var(--font-stat);
-    font-size: clamp(4.5rem, 8vw, 6.5rem);
+    font-stretch: 125%;
+    font-size: clamp(3.5rem, 6.5vw, 5.5rem);
     font-weight: 900;
-    line-height: 0.82;
-    letter-spacing: -0.005em;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums lining-nums;
-    color: var(--gold-bright);
+    color: #FFFFFF;
+  }
+  .stat-num::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 6px;
+    margin-bottom: 1.1rem;
+    border-radius: 3px;
+    background: var(--gold);
   }
   .stat-text {
-    font-size: 1.125rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.005em;
-    color: var(--text);
-    max-width: 19ch;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(242,237,224,0.72);
+    max-width: 20ch;
     text-wrap: balance;
   }
   @media (max-width: 600px) {
@@ -655,6 +665,7 @@
     .stat-row { padding: 1.5rem 1rem 1.5rem 0; gap: 0.7rem; }
     .stat-row:nth-child(even) { padding: 1.5rem 0 1.5rem 1rem; }
     .stat-text { font-size: 1rem; }
+    .stat-num::before { width: 36px; height: 5px; margin-bottom: 0.9rem; }
   }
   .photo-collage-grid {
     display: grid;
@@ -1330,7 +1341,6 @@
   <div class="section-wrap">
     <div class="stats-grid">
       <div class="stats-left">
-        <div class="label r">The numbers</div>
         <h2 id="stats-h" class="title r r1">Philoxenia <em>so far</em></h2>
         <ul class="stat-list">
           <li class="stat-row r r1"><span class="stat-num" data-target="12">0</span><span class="stat-text">batches completed</span></li>
