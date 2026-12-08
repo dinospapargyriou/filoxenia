@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Philoxenia by Hustle Hours</title>
   <meta name="description" content="Δύο εβδομάδες στη Silicon Valley, δωρεάν, για τους επόμενους builders της Ευρώπης." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Philoxenia by Hustle Hours" />
+  <meta property="og:description" content="Δύο εβδομάδες στη Silicon Valley, δωρεάν, για τους επόμενους builders της Ευρώπης." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=1200&h=630&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Philoxenia by Hustle Hours" />
+  <meta name="twitter:description" content="Δύο εβδομάδες στη Silicon Valley, δωρεάν, για τους επόμενους builders της Ευρώπης." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=1200&h=630&q=80" />
   <link rel="icon" sizes="192x192" href="/favicon-192.png" type="image/png" />
   <link rel="shortcut icon" href="/favicon-32.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" type="image/png" />
@@ -13,7 +21,7 @@
   <link rel="alternate" hreflang="x-default" href="/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=JetBrains+Mono:wght@400;500&family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@125,900&family=Roboto:ital,wght@0,100;0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&display=swap" rel="stylesheet" />
 
   <style>
   @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
@@ -41,10 +49,11 @@
     --border:      rgba(255,255,255,0.07);
     --border-2:    rgba(255,255,255,0.04);
 
-    --font-display: "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
-    --font-serif:   "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
-    --font-sans:    "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
+    --font-display: "Roboto", "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
+    --font-serif:   "Roboto", "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
+    --font-sans:    "Roboto", "Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif;
     --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+    --font-stat:    "Archivo", "Roboto Flex", "Roboto", sans-serif;
 
     --r: 8px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,6 +69,7 @@
     background: transparent;
     color: var(--text);
     font-family: var(--font-sans);
+    font-weight: 500;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -123,6 +133,17 @@
   }
   .nav-link:hover { color: var(--text); }
   .nav-link svg { width: 12px; height: 12px; }
+  .nav-byproduct {
+    font-family: var(--font-mono);
+    font-size: 0.7rem; letter-spacing: 0.07em;
+    color: var(--text-2);
+  }
+  .nav-hh-link {
+    color: var(--gold);
+    transition: color 200ms;
+    text-decoration: none;
+  }
+  .nav-hh-link:hover { color: var(--text); }
 
   /* ─── HERO ────────────────────────────────────────────────────── */
   #hero {
@@ -146,7 +167,7 @@
     z-index: 2;
     max-width: 640px;
     width: 100%;
-    padding: 3rem 2rem;
+    padding: 2rem 2rem;
     text-align: center;
   }
   /* Dark overlay — full coverage for readability */
@@ -172,7 +193,7 @@
     background: var(--gold-dim);
     border-radius: 100px;
     padding: 0.35rem 1rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
     font-family: var(--font-mono);
     font-size: 0.65rem; letter-spacing: 0.084em; text-transform: uppercase;
     color: #ffffff;
@@ -268,7 +289,7 @@
   .marquee-sep { color: var(--text-3); flex-shrink: 0; font-size: 0.5rem; }
 
   /* ─── SECTION UTILITY ─────────────────────────────────────────── */
-  .section-wrap { padding: 6rem 2rem; max-width: 1120px; margin: 0 auto; }
+  .section-wrap { padding: 4rem 2rem; max-width: 1120px; margin: 0 auto; }
   .section-wrap.narrow { max-width: 760px; }
   .section-wrap.full { max-width: none; padding-left: 0; padding-right: 0; }
 
@@ -291,7 +312,7 @@
     font-size: clamp(2.5rem, 6vw, 5rem);
     letter-spacing: 0.021em; line-height: 1;
     color: var(--text);
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
   h2.title em {
     font-family: var(--font-serif);
@@ -300,10 +321,10 @@
   }
 
   .body-text {
-    font-size: 1.0625rem; line-height: 1.8;
+    font-size: 1.0625rem; line-height: 1.6;
     color: rgba(242,237,224,0.88);
   }
-  .body-text p { margin-bottom: 1.4rem; }
+  .body-text p { margin-bottom: 1rem; }
   .body-text p:last-child { margin-bottom: 0; }
   .body-text strong { color: var(--text); font-weight: 600; }
 
@@ -322,7 +343,7 @@
   .origin-grid {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 4rem;
+    gap: 2.5rem;
     align-items: center;
   }
   .origin-left {
@@ -470,7 +491,7 @@
 
   /* ─── STATEMENT SECTION ───────────────────────────────────────── */
   #statement {
-    padding: 5rem 2rem;
+    padding: 3.5rem 2rem;
     background: transparent;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -480,48 +501,62 @@
   .statement-prefix {
     font-family: var(--font-mono);
     font-size: 0.65rem; letter-spacing: 0.105em; text-transform: uppercase;
-    color: var(--text-3); margin-bottom: 3rem;
+    color: var(--text-3); margin-bottom: 2rem;
     display: flex; align-items: center; gap: 1rem;
   }
   .statement-prefix::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  /* Rotating text line */
-  .statement-rotate-line {
+  /* Flip statement: small line + poster word */
+  .flip-lead {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 6vw, 4.5rem);
-    letter-spacing: 0.021em;
+    font-size: clamp(1.2rem, 3.6vw, 2.6rem);
+    font-weight: 500;
     line-height: 1.3;
-    color: var(--text);
-    padding: 0.6rem 0 1.2rem;
-    border-bottom: 1px solid var(--border-2);
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 0.22em;
+    color: rgba(242,237,224,0.82);
+    margin-bottom: 0.3em;
+    white-space: pre;
   }
-  .statement-static {
-    white-space: nowrap;
-  }
-  .rt-word {
-    display: inline-flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    background: var(--gold);
-    color: #07070D;
-    border-radius: 6px;
-    padding: 0.04em 0.28em 0.08em;
-    min-height: 1.15em;
-    min-width: 2em;
-    font-size: 0.78em;
-  }
-  .rt-clip {
+  .flip-neg {
     display: inline-block;
+    position: relative;
     overflow: hidden;
-    line-height: 1.15;
-    padding-bottom: 0.08em;
-    white-space: nowrap;
+    vertical-align: bottom;
+    white-space: pre;
+    transition: width 0.45s var(--ease), opacity 0.3s ease;
   }
-  .rt-char { display: inline-block; white-space: pre; }
+  .flip-neg::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0.26em; top: 54%;
+    height: max(3px, 0.1em);
+    border-radius: 99px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s var(--ease);
+  }
+  .flip-neg.struck::after { transform: scaleX(1); }
+  .flip-neg.gone { opacity: 0; }
+  .flip-word {
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    height: 1.04em;
+    line-height: 1.04;
+    color: #FFFFFF;
+    font-family: "Roboto Flex", var(--font-display);
+    font-weight: 900;
+    font-stretch: 151%;
+    font-variation-settings: "wdth" 151, "wght" 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: clamp(1.4rem, 7vw, 6rem);
+  }
+  .flip-cur { display: inline-block; }
+  .flip-cur.gold { color: var(--gold); }
+  @media (prefers-reduced-motion: reduce) {
+    .flip-neg, .flip-neg::after { transition: none; }
+  }
 
   /* ─── DEFINITION ──────────────────────────────────────────────── */
   #definition {
@@ -582,108 +617,109 @@
   }
   .def-origin span { color: #ffffff !important; }
 
-  /* ─── BENTO ───────────────────────────────────────────────────── */
-  #includes {
-    padding: 6rem 2rem;
+  /* ─── STATS ───────────────────────────────────────────────────── */
+  #stats {
+    padding: 4rem 2rem;
     max-width: 1120px;
     margin: 0 auto;
   }
-  .includes-header {
-    display: flex; align-items: flex-end; justify-content: space-between;
-    margin-bottom: 3rem; gap: 2rem;
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: center;
   }
-  .includes-header .label { margin-bottom: 0.5rem; }
-
-  /* ─── CAROUSEL ───────────────────────────────────────────────── */
-  .carr-outer {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    margin-top: 3rem;
-    padding: 1rem 0 2rem;
+  #stats-h em { white-space: nowrap; }
+  .stat-list {
+    list-style: none;
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
   }
-  .carr-track {
-    display: flex;
-    gap: 20px;
-    cursor: grab;
-    user-select: none;
-    will-change: transform;
-  }
-  .carr-track:active { cursor: grabbing; }
-  .carr-item {
-    flex-shrink: 0;
-    width: clamp(220px, 28vw, 300px);
-    min-height: clamp(380px, 50vw, 460px);
+  .stat-row {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 1.5rem;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: rgba(17,17,32,0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    overflow: hidden;
-    position: relative;
-    transition: border-color 250ms, opacity 350ms ease, filter 350ms ease;
-    will-change: transform, opacity, filter;
+    gap: 0.85rem;
+    padding: 1.9rem 1.75rem 1.9rem 0;
+    border-bottom: 1px solid var(--border);
   }
-  .carr-item.featured {
-    background: linear-gradient(135deg, rgba(212,168,67,0.12) 0%, rgba(17,17,32,0.72) 60%);
+  .stat-row:nth-child(even) {
+    padding: 1.9rem 0 1.9rem 1.75rem;
+    border-left: 1px solid var(--border);
   }
-  .carr-item.mint {
-    background: linear-gradient(135deg, rgba(61,255,192,0.07) 0%, rgba(17,17,32,0.72) 60%);
+  .stat-row:nth-last-child(-n+2) { border-bottom: none; }
+  .stat-num {
+    font-family: var(--font-stat);
+    font-stretch: 125%;
+    font-size: clamp(3.5rem, 6.5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: #FFFFFF;
   }
-  .carr-badge {
-    font-family: var(--font-mono);
-    font-size: 0.58rem; letter-spacing: 0.07em; text-transform: uppercase;
-    padding: 0.22rem 0.6rem; border-radius: 100px;
-    background: var(--gold-dim); color: var(--gold);
-    border: 1px solid var(--gold-border);
-    width: fit-content;
-  }
-  .carr-badge.mint-b {
-    background: var(--mint-dim); color: var(--mint);
-    border-color: var(--mint-border);
-  }
-  .carr-icon-wrap {
-    width: 40px; height: 40px;
-    background: rgba(23,23,42,0.9);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .carr-icon-wrap svg { width: 20px; height: 20px; color: var(--gold); }
-  .carr-icon-wrap.mint-i svg { color: var(--mint); }
-  .carr-big-num {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    color: var(--gold); letter-spacing: 0.028em; line-height: 1;
-  }
-  .carr-title {
-    font-family: var(--font-sans);
-    font-size: clamp(1.35rem, 5vw, 1.75rem); font-weight: 700;
-    color: var(--text); margin: 0.75rem 0 0.6rem;
-  }
-  .carr-desc {
-    font-size: clamp(1rem, 3.8vw, 1.2rem); line-height: 1.6;
-    color: var(--text-2); flex: 1;
-  }
-  .carr-dots {
-    display: flex; justify-content: center; gap: 8px;
-    margin-top: 1.75rem;
-  }
-  .carr-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-    cursor: pointer; transition: background 150ms, transform 150ms;
-    border: none; padding: 0;
-  }
-  .carr-dot.active {
+  .stat-num::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 6px;
+    margin-bottom: 1.1rem;
+    border-radius: 3px;
     background: var(--gold);
-    transform: scale(1.25);
   }
+  .stat-text {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(242,237,224,0.72);
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  @media (max-width: 600px) {
+    .stat-list { margin-top: 2rem; }
+    .stat-row { padding: 1.5rem 1rem 1.5rem 0; gap: 0.7rem; }
+    .stat-row:nth-child(even) { padding: 1.5rem 0 1.5rem 1rem; }
+    .stat-text { font-size: 1rem; }
+    .stat-num::before { width: 36px; height: 5px; margin-bottom: 0.9rem; }
+  }
+  .photo-collage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    padding: 0.5rem 1.25rem;
+  }
+  .photo-collage-grid figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    transition: transform 300ms var(--ease), box-shadow 300ms;
+    z-index: 1;
+  }
+  .photo-collage-grid figure:hover {
+    transform: rotate(0deg) scale(1.18) !important;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.6);
+    z-index: 5;
+  }
+  .photo-collage-grid figure:nth-child(6n+1) { transform: rotate(-5deg); }
+  .photo-collage-grid figure:nth-child(6n+2) { transform: rotate(4deg); }
+  .photo-collage-grid figure:nth-child(6n+3) { transform: rotate(-3deg); }
+  .photo-collage-grid figure:nth-child(6n+4) { transform: rotate(5deg); }
+  .photo-collage-grid figure:nth-child(6n+5) { transform: rotate(-4deg); }
+  .photo-collage-grid figure:nth-child(6n) { transform: rotate(3deg); }
+  .photo-collage-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(12%) sepia(8%);
+    transition: filter 300ms;
+  }
+  .photo-collage-grid figure:hover img { filter: grayscale(0%) sepia(0%); }
 
   /* ─── FOR WHOM ────────────────────────────────────────────────── */
   #forwho {
@@ -696,12 +732,12 @@
   .forwho-grid {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
-    gap: 5rem;
+    gap: 3rem;
     align-items: start;
   }
   .forwho-left { position: sticky; top: 100px; }
   .age-block {
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
     padding: 1.5rem;
     border: 1px solid var(--gold-border);
     border-radius: var(--r);
@@ -724,7 +760,7 @@
 
   .forwho-list { list-style: none; }
   .forwho-item {
-    padding: 1.25rem 0;
+    padding: 0.9rem 0;
     border-bottom: 1px solid var(--border);
     display: flex; align-items: flex-start; gap: 1rem;
     transition: padding-left 200ms;
@@ -744,7 +780,7 @@
   .forwho-item .txt strong { color: var(--text); font-weight: 600; }
 
   .forwho-note {
-    margin-top: 3rem; padding: 1.5rem;
+    margin-top: 2rem; padding: 1.5rem;
     background: rgba(23,23,42,0.7);
     border-radius: var(--r);
     border: 1px solid var(--border);
@@ -867,7 +903,7 @@
   .why-grid {
     display: grid;
     grid-template-columns: 0.9fr 1.6fr;
-    gap: 5rem;
+    gap: 3rem;
     align-items: start;
   }
   .why-left {
@@ -941,8 +977,8 @@
   .why-lines {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    margin: 2rem 0;
+    gap: 0.85rem;
+    margin: 1.25rem 0;
     padding-left: 1.25rem;
     border-left: 1px solid var(--gold-border);
   }
@@ -950,7 +986,7 @@
     color: rgba(242,237,224,0.92);
     font-weight: 600;
   }
-  .why-right p { margin-bottom: 2rem; }
+  .why-right p { margin-bottom: 1rem; }
   .why-right p:last-child { margin-bottom: 0; }
 
   /* ─── BRAIN BANNER ────────────────────────────────────────────── */
@@ -958,7 +994,7 @@
   /* ─── DEADLINE ────────────────────────────────────────────────── */
   #deadline {
     border-top: 1px solid var(--border);
-    padding: 5rem 2rem;
+    padding: 3.5rem 2rem;
   }
   .deadline-inner {
     max-width: 900px;
@@ -1032,7 +1068,7 @@
 
   /* ─── CTA ─────────────────────────────────────────────────────── */
   #cta {
-    padding: 8rem 2rem;
+    padding: 5rem 2rem;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -1067,14 +1103,14 @@
     font-family: var(--font-serif);
     font-size: clamp(1rem, 2.2vw, 1.35rem);
     font-style: italic; color: var(--text-2);
-    margin-bottom: 3rem; line-height: 1.5;
+    margin-bottom: 2rem; line-height: 1.5;
   }
   .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
   /* ─── FOOTER ──────────────────────────────────────────────────── */
   footer {
     border-top: 1px solid var(--border);
-    padding: 2.5rem 2rem;
+    padding: 1.75rem 2rem;
     max-width: 1120px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 1.25rem;
@@ -1092,6 +1128,27 @@
     color: var(--text-3); transition: color 200ms;
   }
   .footer-links a:hover { color: var(--text-2); }
+  .lang-toggle {
+    display: flex; align-items: center; gap: 0.15rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.4rem;
+  }
+  .lang-flag {
+    font-size: 1.1rem; line-height: 1;
+    padding: 0.2rem 0.35rem;
+    border-radius: 999px;
+    transition: background 200ms;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .lang-flag.active {
+    background: rgba(255,255,255,0.12);
+  }
+  .lang-flag:not(.active):hover {
+    background: rgba(255,255,255,0.07);
+  }
 
   /* ─── FOCUS ───────────────────────────────────────────────────── */
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
@@ -1110,19 +1167,15 @@
     .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .why-left { position: static; }
 
+    .stats-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   }
 
   @media (max-width: 600px) {
     .section-wrap { padding: 4rem 1.25rem; }
-    #includes { padding: 4rem 1.25rem; }
-    .includes-header { flex-direction: column; align-items: flex-start; }
     .forwho-item:hover { padding-left: 0; }
     #deadline { padding: 4rem 1.25rem; }
     nav { padding: 0.9rem 1.25rem; }
     footer { flex-direction: column; align-items: flex-start; }
-
-    /* Carousel: one card visible at a time */
-    .carr-item { width: 78vw; min-height: 400px; }
 
     /* Hero */
     .hero-def { padding: 0 1.25rem; }
@@ -1143,9 +1196,8 @@
     /* Deadline */
     .deadline-title { font-size: clamp(1.5rem, 7vw, 2.5rem) !important; white-space: normal !important; }
 
-    /* Statement line: wrap consistently — rotating word always on its own line */
-    .statement-rotate-line { flex-wrap: wrap; }
-    .rt-word { flex-basis: 100%; }
+    /* Statement: same side padding as the other sections */
+    #statement { padding: 3rem 1.25rem; }
 
     /* Tilted cards */
     .tilted-card { width: min(260px, 80vw); }
@@ -1158,7 +1210,6 @@
   }
 
   @media (max-width: 400px) {
-    .carr-item { width: 86vw; }
     .tp-greek-title { font-size: clamp(3.2rem, 15vw, 6rem) !important; }
     nav .nav-logo .name { font-size: 0.75rem; }
   }
@@ -1166,21 +1217,6 @@
   .sr-word {
     display: inline-block;
     will-change: opacity, filter;
-  }
-
-  /* ─── SCROLL REVEAL ──────────────────────────────────────────── */
-  .scroll-reveal-text {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 6vw, 4.5rem);
-    letter-spacing: 0.021em;
-    line-height: 1.15;
-    color: var(--gold);
-    padding: 1.2rem 0 0.6rem;
-    font-weight: 700;
-  }
-  .scroll-reveal-text .sr-word {
-    display: inline-block;
-    opacity: 0;
   }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -1194,27 +1230,22 @@
     <span class="sup">Hustle Hours</span>
     <span class="name">PHILOXENIA</span>
   </a>
-  <a href="https://hustlehours.com" class="nav-link" aria-label="Επιστροφή στο Hustle Hours">
-    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-      <path d="M8 9L5 6l3-3" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    hustlehours.com
-  </a>
+  <span class="nav-byproduct">A byproduct of <a href="https://hustlehours.com" class="nav-hh-link" target="_blank" rel="noopener noreferrer">Hustle Hours</a></span>
 </nav>
 
 <!-- ─────── HERO ─────────────────────────────────────────── -->
 <section id="hero" aria-labelledby="hero-h">
 
-  <div style=”position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;max-width:640px;width:100%;padding:3rem 2rem;”>
-    <h1 style=”font-family:'GFS Didot',Georgia,serif;font-size:clamp(5rem,20vw,14rem);font-weight:400;color:white;line-height:1;letter-spacing:0.02em;”>Φιλοξενία</h1>
-    <div style=”font-family:monospace;font-size:0.85rem;letter-spacing:0.05em;color:white;”>/filo·kse·ˈni·a/</div>
-    <div style=”font-style:italic;font-size:1rem;color:white;”>ουσιαστικό, θηλυκό</div>
-    <p style=”font-size:1.05rem;line-height:1.7;max-width:520px;margin:0;color:white;”>Η επιθυμία να ανοίγεις το σπίτι σου, το δίκτυό σου, τον χρόνο σου σε κάποιον που ξεκινάει από εκεί που ξεκίνησες κι εσύ.</p>
-    <p style=”font-size:1.05rem;line-height:1.7;max-width:520px;margin:0;color:white;”>Να θυμάσαι πόσο μόνος ένιωθες όταν δεν ήξερες από πού να αρχίσεις και να λες: «εσύ δεν χρειάζεται να δυσκολευτείς το ίδιο.»</p>
-    <div style=”font-family:monospace;font-size:0.72rem;letter-spacing:0.07em;text-transform:uppercase;line-height:1.9;border-top:1px solid rgba(255,255,255,0.4);padding-top:1.5rem;width:100%;color:white;”>
+  <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;max-width:640px;width:100%;padding:3rem 2rem;">
+    <h1 style="font-family:'GFS Didot',Georgia,serif;font-size:clamp(5rem,20vw,14rem);font-weight:400;color:white;line-height:1;letter-spacing:0.02em;">Φιλοξενία</h1>
+    <div style="font-family:monospace;font-size:0.85rem;letter-spacing:0.05em;color:white;">/filo·kse·ˈni·a/</div>
+    <div style="font-style:italic;font-size:1rem;color:white;">ουσιαστικό, θηλυκό</div>
+    <p style="font-size:1.05rem;line-height:1.7;max-width:520px;margin:0;color:white;">Η επιθυμία να ανοίγεις το σπίτι σου, το δίκτυό σου, τον χρόνο σου σε κάποιον που ξεκινάει από εκεί που ξεκίνησες κι εσύ.</p>
+    <p style="font-size:1.05rem;line-height:1.7;max-width:520px;margin:0;color:white;">Να θυμάσαι πόσο μόνος ένιωθες όταν δεν ήξερες από πού να αρχίσεις και να λες: «εσύ δεν χρειάζεται να δυσκολευτείς το ίδιο.»</p>
+    <div style="font-family:monospace;font-size:0.72rem;letter-spacing:0.07em;text-transform:uppercase;line-height:1.9;border-top:1px solid rgba(255,255,255,0.4);padding-top:1.5rem;width:100%;color:white;">
       Ελληνική λέξη · Αρχαία ρίζα<br>
-      <span style=”color:white;”>φίλος (φίλος) + ξένος (ξένος)</span><br>
-      <span style=”color:white;”>Κυριολεκτικά: “αγάπη για τον ξένο”</span>
+      <span style="color:white;">φίλος (φίλος) + ξένος (ξένος)</span><br>
+      <span style="color:white;">Κυριολεκτικά: “αγάπη για τον ξένο”</span>
     </div>
   </div>
 
@@ -1268,12 +1299,10 @@
 <section id="statement" aria-labelledby="statement-h">
   <div class="statement-inner">
     <h2 id="statement-h" class="sr-only">Τι τους λείπει</h2>
-    <div class="statement-rotate-line r" aria-live="polite">
-      <span class="statement-static">Δεν μας λείπει η</span>
-      <span class="rt-word" id="rt-word" aria-label="εξυπνάδα"><span class="rt-clip" id="rt-clip"></span></span>
-    </div>
-    <div class="scroll-reveal-container" id="scroll-reveal-access">
-      <p class="scroll-reveal-text">Μας λείπει η πρόσβαση και οι παραστάσεις...</p>
+    <p class="sr-only">Δεν μας λείπει η εξυπνάδα, η σκληρή δουλειά ή η ελπίδα. Μας λείπει η πρόσβαση και οι παραστάσεις.</p>
+    <div class="flip-statement r" id="flip-statement" aria-hidden="true">
+      <p class="flip-lead"><span class="flip-neg">Δεν </span><span class="flip-post">μας λείπει η</span></p>
+      <div class="flip-word"><span class="flip-cur">εξυπνάδα</span></div>
     </div>
   </div>
 </section>
@@ -1290,46 +1319,54 @@
         </div>
       </div>
 
-      <div class=”body-text why-right”>
-        <div class=”why-lines”>
-          <p class=”r”>Είναι ένα μέρος όπου το default είναι να χτίζεις.</p>
-          <br><br>
-          <p class=”r r1”>Όπου ένας 19χρονος μπορεί να μιλήσει με έναν founder που μόλις σήκωσε funding.</p>
-          <br><br>
-          <p class=”r r2”>Όπου μια ιδέα που στο περιβάλλον σου ακούγεται “πολύ μεγάλη” ακούγεται εδώ σαν αφετηρία.</p>
-          <br><br>
-          <p class=”r r3”>Όπου οι άνθρωποι δεν ρωτάνε μόνο “τι σπουδάζεις;”</p>
-          <br><br>
-          <p class=”r r4”>Ρωτάνε: “τι χτίζεις;”</p>
+      <div class="body-text why-right">
+        <div class="why-lines">
+          <p class="r">Είναι ένα μέρος όπου το default είναι να χτίζεις.</p>
+          <p class="r r1">Όπου ένας 19χρονος μπορεί να μιλήσει με έναν founder που μόλις σήκωσε funding.</p>
+          <p class="r r2">Όπου μια ιδέα που στο περιβάλλον σου ακούγεται “πολύ μεγάλη” ακούγεται εδώ σαν αφετηρία.</p>
+          <p class="r r3">Όπου οι άνθρωποι δεν ρωτάνε μόνο “τι σπουδάζεις;”</p>
+          <p class="r r4">Ρωτάνε: “τι χτίζεις;”</p>
         </div>
 
-        <br><br>
-        <p class=”r”>Για δύο εβδομάδες, θα περνάς μέρες και νύχτες με YC founders και θα δουλεύεις δίπλα τους για να μάθεις τις καλύτερες πρακτικές.</p>
-        <br><br>
-        <p class=”r r1”>Θα έχεις την ευκαιρία να επισκεφτείς και να κάνεις tour στα πολύ διάσημα headquarters της Apple, Facebook, Google, OpenAI και πολλών άλλων...</p>
-        <br><br>
-        <p class=”r r2”>Tour στο Stanford και το Berkeley με τοπικούς φοιτητές. 2 από τα πιο διάσημα πανεπιστήμια στον κόσμο.</p>
-        <br><br>
-        <p class=”r r3”>Έχουμε κουραστεί από events και panel discussions. Έχεις στο μυαλό σου τόνους από inspirational speeches. Ήρθε η ώρα να κάνεις ένα βήμα μπροστά και να κυνηγήσεις αυτά τα όνειρα. <strong>Μάλλον το μόνο που σου λείπει είναι η ευκαιρία να βρεθείς στο σωστό δωμάτιο για πρώτη φορά.</strong></p>
+        <p class="r">Για δύο εβδομάδες, θα περνάς μέρες και νύχτες με YC founders και θα δουλεύεις δίπλα τους για να μάθεις τις καλύτερες πρακτικές.</p>
+        <p class="r r1">Θα έχεις την ευκαιρία να επισκεφτείς και να κάνεις tour στα πολύ διάσημα headquarters της Apple, Facebook, Google, OpenAI και πολλών άλλων...</p>
+        <p class="r r2">Tour στο Stanford και το Berkeley με τοπικούς φοιτητές. 2 από τα πιο διάσημα πανεπιστήμια στον κόσμο.</p>
+        <p class="r r3">Έχουμε κουραστεί από events και panel discussions. Έχεις στο μυαλό σου τόνους από inspirational speeches. Ήρθε η ώρα να κάνεις ένα βήμα μπροστά και να κυνηγήσεις αυτά τα όνειρα. <strong>Μάλλον το μόνο που σου λείπει είναι η ευκαιρία να βρεθείς στο σωστό δωμάτιο για πρώτη φορά.</strong></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─────── BENTO ─────────────────────────────────────────── -->
-<section aria-labelledby="includes-h">
-  <div id="includes">
-    <div class="includes-header r">
-      <div>
-        <p class="label" style="margin-bottom:0.5rem;">Τι περιλαμβάνει</p>
-        <h2 id="includes-h" class="title" style="margin-bottom:0;">Η <em>φιλοξενία</em> μας</h2>
+<!-- ─────── STATS ─────────────────────────────────────────── -->
+<section id="stats" aria-labelledby="stats-h">
+  <div class="section-wrap">
+    <div class="stats-grid">
+      <div class="stats-left">
+        <h2 id="stats-h" class="title r r1">Το Philoxenia <em>μέχρι σήμερα</em></h2>
+        <ul class="stat-list">
+          <li class="stat-row r r1"><span class="stat-num" data-target="12">0</span><span class="stat-text">batches ολοκληρώθηκαν</span></li>
+          <li class="stat-row r r2"><span class="stat-num" data-target="58">0</span><span class="stat-text">άτομα από την Ελλάδα επισκέφτηκαν το San Francisco για 2 εβδομάδες</span></li>
+          <li class="stat-row r r3"><span class="stat-num" data-target="7">0</span><span class="stat-text">βρήκαν internship σε startups</span></li>
+          <li class="stat-row r r4"><span class="stat-num" data-target="5">0</span><span class="stat-text">ομάδες κάνουν ενεργά fundraising</span></li>
+        </ul>
+      </div>
+      <div class="stats-right r r2">
+        <div class="photo-collage-grid">
+          <figure><img src="../alumni-1.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-2.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-3.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-4.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-5.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-6.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-7.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-8.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-9.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-10.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-11.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-12.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+        </div>
       </div>
     </div>
-
-    <div class="carr-outer" id="carr-outer">
-      <div class="carr-track" id="carr-track"></div>
-    </div>
-    <div class="carr-dots" id="carr-dots"></div>
   </div>
 </section>
 
@@ -1409,7 +1446,7 @@
 </section>
 
 <!-- ─────── DEADLINE ───────────────────────────────────────── -->
-<section id="deadline" aria-labelledby="deadline-h" data-deadline="2026-09-30T00:00:00+03:00">
+<section id="deadline" aria-labelledby="deadline-h" data-deadline="2026-12-23T23:59:59+02:00">
   <div class="deadline-inner">
     <h2 id="deadline-h" class="deadline-title r">Οι αιτήσεις κλείνουν σύντομα</h2>
 
@@ -1430,9 +1467,10 @@
   <p class="footer-brand">
     <span>Philoxenia</span>
   </p>
-  <ul class="footer-links">
-    <li><a href="/?lang=en">English</a></li>
-  </ul>
+  <div class="lang-toggle" role="group" aria-label="Επιλογή γλώσσας">
+    <a href="/?lang=en" class="lang-flag" aria-label="Switch to English">🇺🇸</a>
+    <span class="lang-flag active" aria-label="Ελληνικά (τρέχουσα)" aria-current="true">🇬🇷</span>
+  </div>
 </footer>
 
 <!-- Visually hidden for a11y -->
@@ -1642,160 +1680,113 @@
     setTimeout(() => { el.classList.add('on'); }, 80 + i * 130);
   });
 
-  // RotatingText for #statement section
+  // Flip statement for #statement section.
+  // Three words play under "We do not lack". Then a gold line crosses out the
+  // "not", the sentence closes up, and the big word turns gold: what we do lack.
   (function() {
-    const words = ['εξυπνάδα', 'σκληρή δουλειά', 'ελπίδα'];
-    const clip = document.getElementById('rt-clip');
-    const wordEl = document.getElementById('rt-word');
-    if (!clip || !wordEl) return;
+    const root = document.getElementById('flip-statement');
+    const section = document.getElementById('statement');
+    if (!root || !section) return;
+    const neg  = root.querySelector('.flip-neg');
+    const post = root.querySelector('.flip-post');
+    const box  = root.querySelector('.flip-word');
+    if (!neg || !post || !box || !box.animate) return;
 
-    let current = 0;
-    let running = false;
+    const have = ['εξυπνάδα', 'σκληρή δουλειά', 'ελπίδα'];
+    const lack = ['πρόσβαση', 'παραστάσεις'];
+    const postHave = 'μας λείπει η';   // small line while the "not" is there
+    const postLack = ['Μας λείπει η', 'Μας λείπουν οι'];   // small line before each gold word
 
-    function buildChars(word) {
-      clip.innerHTML = '';
-      [...word].forEach(ch => {
-        const span = document.createElement('span');
-        span.className = 'rt-char';
-        span.textContent = ch;
-        clip.appendChild(span);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    // One size for every word: the longest one fills the width.
+    function fit() {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;left:0;top:0';
+      box.appendChild(probe);
+      let max = 0;
+      have.concat(lack).forEach(w => {
+        probe.textContent = w;
+        max = Math.max(max, probe.getBoundingClientRect().width);
       });
-      return Array.from(clip.children);
+      probe.remove();
+      if (max > 0 && box.clientWidth > 0) {
+        box.style.fontSize = Math.min(150, Math.floor(box.clientWidth / max * 100 * 0.985)) + 'px';
+      }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts) {
+      // The wide heavy face can arrive after the first measure.
+      document.fonts.load('900 100px "Roboto Flex"', have.concat(lack).join(' ').toUpperCase()).then(fit, () => {});
+      document.fonts.addEventListener('loadingdone', fit);
     }
 
-    function animateIn(chars) {
-      return new Promise(resolve => {
-        const total = chars.length;
-        chars.forEach((ch, i) => {
-          const delay = (total - 1 - i) * 28;
-          ch.animate(
-            [
-              { transform: 'translateY(110%)', opacity: 0 },
-              { transform: 'translateY(0)',    opacity: 1 }
-            ],
-            { duration: 380, delay, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' }
-          );
-        });
-        setTimeout(resolve, 380 + (total - 1) * 28 + 1200);
-      });
+    let cur = box.querySelector('.flip-cur');
+    async function swap(word, gold) {
+      const next = document.createElement('span');
+      next.className = 'flip-cur' + (gold ? ' gold' : '');
+      next.textContent = word;
+      next.style.cssText = 'position:absolute;left:0;top:0';
+      box.appendChild(next);
+      cur.animate(
+        reduce ? [{ opacity: 1 }, { opacity: 0 }]
+               : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-105%)', opacity: 0 }],
+        { duration: 420, easing: 'cubic-bezier(0.55,0,0.45,1)', fill: 'forwards' }
+      );
+      await next.animate(
+        reduce ? [{ opacity: 0 }, { opacity: 1 }]
+               : [{ transform: 'translateY(105%)' }, { transform: 'none' }],
+        { duration: 520, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' }
+      ).finished;
+      cur.remove();
+      next.style.cssText = '';
+      cur = next;
     }
 
-    function animateOut(chars) {
-      return new Promise(resolve => {
-        const total = chars.length;
-        chars.forEach((ch, i) => {
-          const delay = i * 22;
-          ch.animate(
-            [
-              { transform: 'translateY(0)',     opacity: 1 },
-              { transform: 'translateY(-110%)', opacity: 0 }
-            ],
-            { duration: 260, delay, easing: 'cubic-bezier(0.55,0,1,0.45)', fill: 'forwards' }
-          );
-        });
-        setTimeout(resolve, 260 + (total - 1) * 22);
-      });
-    }
+    // Runs only while the section is on screen.
+    let visible = false, started = false, waiters = [];
+    const untilVisible = () => visible ? Promise.resolve() : new Promise(resolve => waiters.push(resolve));
 
-    async function cycle() {
-      if (running) return;
-      running = true;
+    async function run() {
       while (true) {
-        const word = words[current];
-        wordEl.setAttribute('aria-label', word);
-        const chars = buildChars(word);
-        await animateIn(chars);
-        await animateOut(chars);
-        current = (current + 1) % words.length;
+        await wait(1300);
+        for (let i = 1; i < have.length; i++) { await swap(have[i], false); await wait(1200); }
+
+        // cross out the "not", close the gap, turn the word gold
+        const w = neg.getBoundingClientRect().width;
+        neg.classList.add('struck');
+        await wait(700);
+        neg.style.width = w + 'px';
+        void neg.offsetWidth;
+        neg.style.width = '0px';
+        neg.classList.add('gone');
+        post.textContent = postLack[0];
+        await swap(lack[0], true);
+        await wait(1500);
+        post.textContent = postLack[1];
+        await swap(lack[1], true);
+        await wait(2800);
+
+        // back to the start
+        await untilVisible();
+        neg.classList.remove('struck', 'gone');
+        neg.style.width = w + 'px';
+        post.textContent = postHave;
+        await swap(have[0], false);
+        neg.style.width = '';
       }
     }
 
-    // Start when section scrolls into view
-    const stmtSection = document.getElementById('statement');
-    const stmtStartObserver = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        stmtStartObserver.disconnect();
-        cycle();
-      }
-    }, { threshold: 0.3 });
-    if (stmtSection) stmtStartObserver.observe(stmtSection);
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (!visible) return;
+      waiters.forEach(resolve => resolve());
+      waiters = [];
+      if (!started) { started = true; run(); }
+    }, { threshold: 0.3 }).observe(section);
   })();
-
-  // ScrollReveal for access statement
-  // Waits for GSAP + ScrollTrigger to load (they're deferred)
-  window.addEventListener('load', function() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const container = document.getElementById('scroll-reveal-access');
-    if (!container) return;
-    const textEl = container.querySelector('.scroll-reveal-text');
-    if (!textEl) return;
-
-    // Split text into word spans
-    const raw = textEl.textContent;
-    textEl.innerHTML = raw
-      .split(/(\s+)/)
-      .map(part => part.match(/^\s+$/) ? part : `<span class="sr-word">${part}</span>`)
-      .join('');
-
-    const wordEls = textEl.querySelectorAll('.sr-word');
-    const baseOpacity = 0;
-    const blurStrength = 8;
-    const baseRotation = 4;
-
-    const rotateLine = document.querySelector('.statement-rotate-line');
-
-    // Container rotation scrub — starts after rotating line is seen
-    gsap.fromTo(container,
-      { transformOrigin: '0% 50%', rotate: baseRotation },
-      {
-        ease: 'none',
-        rotate: 0,
-        scrollTrigger: {
-          trigger: rotateLine || container,
-          start: 'top center',
-          endTrigger: container,
-          end: 'bottom center',
-          scrub: true
-        }
-      }
-    );
-
-    // Word opacity scrub — starts only after rotating line has passed
-    gsap.fromTo(wordEls,
-      { opacity: baseOpacity },
-      {
-        ease: 'none',
-        opacity: 1,
-        stagger: 0.05,
-        scrollTrigger: {
-          trigger: rotateLine || container,
-          start: 'top center',
-          endTrigger: container,
-          end: 'bottom center',
-          scrub: true
-        }
-      }
-    );
-
-    // Word blur scrub — same timing as opacity
-    gsap.fromTo(wordEls,
-      { filter: `blur(${blurStrength}px)` },
-      {
-        ease: 'none',
-        filter: 'blur(0px)',
-        stagger: 0.05,
-        scrollTrigger: {
-          trigger: rotateLine || container,
-          start: 'top center',
-          endTrigger: container,
-          end: 'bottom center',
-          scrub: true
-        }
-      }
-    );
-  });
 
   // ── TiltedCard ────────────────────────────────────────────────
   document.querySelectorAll('[data-tilted]').forEach(figure => {
@@ -1978,167 +1969,36 @@
     requestAnimationFrame(updateCountdown);
   })();
 
-  // ── Carousel ────────────────────────────────────────────────
+  // ── Stat count-up ─────────────────────────────────────────────
   (function() {
-    const ITEMS = [
-      { title: 'Διαμονή', desc: '2 εβδομάδες διαμονή στο SF. Δεν πληρώνεις τίποτα.', badge: '0€', variant: 'featured',
-        svg: '<path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Day in the life: YC Startup', desc: 'Μια ολόκληρη μέρα inside ένα YC company. Βλέπεις πώς κινούνται οι καλύτεροι.', badge: 'Exclusive', variant: 'mint',
-        svg: '<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Network Silicon Valley', desc: 'Founders, operators, investors. Όλο το δίκτυο του Hustle Hours, δικό σου.', badge: 'Network', variant: '',
-        svg: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Top Universities', desc: 'Stanford, Berkeley. Όχι ως τουρίστας. Ως κάποιος που ανήκει εκεί.', badge: 'Campus', variant: '',
-        svg: '<path d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422A12.083 12.083 0 0119.83 17M12 14L5.84 10.578A12.083 12.083 0 004.17 17M12 20v-6" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Co-working Space', desc: 'Δωρεάν access σε co-working space στο κέντρο του SF. Build something there.', badge: 'Daily access', variant: '',
-        svg: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Events & Meetups', desc: 'Startup events, dinners, meetups. Τα πράγματα που δεν βρίσκεις σε κανένα YouTube video.', badge: 'IRL', variant: 'mint',
-        svg: '<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Γυμναστήριο', desc: 'Δωρεάν συνδρομή. Γιατί το σώμα παίζει ρόλο όσο και το μυαλό.', badge: 'Δωρεάν', variant: '',
-        svg: '<path d="M6.5 6.5h11M6.5 17.5h11M4 12h16M2 9l2 3-2 3M22 9l-2 3 2 3" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { title: 'Mentors & Founders', desc: 'Προσωπικές συναντήσεις με ανθρώπους που έχουν χτίσει. Όχι panel talks. Actual conversations.', badge: '1-on-1', variant: 'featured',
-        svg: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" stroke-linecap="round" stroke-linejoin="round"/>' }
-    ];
+    const nums = document.querySelectorAll('.stat-num');
+    if (!nums.length) return;
 
-    const AUTOPLAY_DELAY = 5000;
-
-    const loopItems = [ITEMS[ITEMS.length - 1], ...ITEMS, ITEMS[0]];
-    let pos = 1;
-
-    let xCur, xVel = 0, xTgt;
-
-    function itemWidth() {
-      return cards[0]?.offsetWidth || 300;
+    function animateCount(el) {
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     }
 
-    function trackGap() {
-      return parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 20;
-    }
-
-    function trackOffset() {
-      return itemWidth() + trackGap();
-    }
-
-    function springTick(dt) {
-      const f = 250 * (xTgt - xCur) - 28 * xVel;
-      xVel += (f / 2) * dt;
-      xCur += xVel * dt;
-    }
-
-    const track = document.getElementById('carr-track');
-    const dotsEl = document.getElementById('carr-dots');
-    const outer  = document.getElementById('carr-outer');
-    if (!track || !dotsEl || !outer) return;
-
-    track.innerHTML = loopItems.map((item) => `
-      <div class="carr-item ${item.variant}" role="listitem">
-        <div>
-          <div class="carr-badge ${item.variant === 'mint' ? 'mint-b' : ''}">${item.badge}</div>
-          <h3 class="carr-title">${item.title}</h3>
-          <p class="carr-desc">${item.desc}</p>
-        </div>
-        <div class="carr-icon-wrap ${item.variant === 'mint' ? 'mint-i' : ''}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${item.svg}</svg>
-        </div>
-      </div>
-    `).join('');
-
-    const cards = track.querySelectorAll('.carr-item');
-
-    dotsEl.innerHTML = ITEMS.map((_, i) =>
-      `<button class="carr-dot ${i === 0 ? 'active' : ''}" aria-label="Slide ${i+1}"></button>`
-    ).join('');
-    const dots = dotsEl.querySelectorAll('.carr-dot');
-
-    function activeIndex() {
-      return ((pos - 1) % ITEMS.length + ITEMS.length) % ITEMS.length;
-    }
-    function updateDots() {
-      const ai = activeIndex();
-      dots.forEach((d, i) => d.classList.toggle('active', i === ai));
-    }
-
-    function centerOffset() { return (outer.clientWidth - itemWidth()) / 2; }
-
-    function render() {
-      const off = centerOffset();
-      const offStep = trackOffset();
-      track.style.transform = `translateX(${(xCur + off).toFixed(2)}px)`;
-      cards.forEach((card, i) => {
-        const norm = (xCur + i * offStep) / offStep;
-        const dist = Math.abs(norm);
-        const isPrimary = dist < 0.15;
-        const isAdjacent = dist < 1.15;
-        const scale = isPrimary ? 1 : 1 - Math.min(dist, 1) * 0.06;
-        const opacity = isPrimary ? 1 : isAdjacent ? 0.45 : 0.15;
-        const blur = isPrimary ? 0 : isAdjacent ? 3 : 6;
-        card.style.transform = `scale(${scale.toFixed(3)})`;
-        card.style.opacity = opacity.toFixed(2);
-        card.style.filter = blur > 0 ? `blur(${blur}px)` : '';
-        card.style.borderColor = isPrimary ? 'rgba(212,168,67,0.5)' : '';
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          statObserver.unobserve(entry.target);
+        }
       });
-    }
+    }, { threshold: 0.4 });
 
-    let lastTime = null, rafId = null;
-    function animLoop(ts) {
-      if (lastTime !== null) springTick(Math.min((ts - lastTime) / 1000, 0.05));
-      lastTime = ts;
-      render();
-      const settled = Math.abs(xTgt - xCur) < 0.15 && Math.abs(xVel) < 0.15;
-      if (settled) {
-        rafId = null;
-        normalizeLoop();
-        return;
-      }
-      rafId = requestAnimationFrame(animLoop);
-    }
-    function startAnim() { if (!rafId) { lastTime = null; rafId = requestAnimationFrame(animLoop); } }
-
-    function goTo(newPos) {
-      pos = newPos; xTgt = -pos * trackOffset();
-      startAnim(); updateDots();
-    }
-
-    function normalizeLoop() {
-      if (pos === loopItems.length - 1) {
-        pos = 1;
-        xCur = xTgt = -pos * trackOffset();
-        xVel = 0;
-        render();
-        updateDots();
-      } else if (pos === 0) {
-        pos = ITEMS.length;
-        xCur = xTgt = -pos * trackOffset();
-        xVel = 0;
-        render();
-        updateDots();
-      }
-    }
-
-    let dragStartX, dragStartXCur, isDragging = false;
-    track.addEventListener('mousedown', e => { dragStartX = e.clientX; dragStartXCur = xCur; isDragging = true; clearInterval(timer); e.preventDefault(); });
-    window.addEventListener('mousemove', e => { if (!isDragging) return; xCur = dragStartXCur + (e.clientX - dragStartX); xTgt = xCur; xVel = 0; render(); });
-    window.addEventListener('mouseup',   e => { if (!isDragging) return; isDragging = false; const dx = e.clientX - dragStartX; goTo(Math.max(0, Math.min(pos + (dx < -50 ? 1 : dx > 50 ? -1 : 0), loopItems.length - 1))); startTimer(); });
-    track.addEventListener('touchstart', e => { dragStartX = e.touches[0].clientX; dragStartXCur = xCur; isDragging = true; clearInterval(timer); }, { passive: true });
-    track.addEventListener('touchmove',  e => { if (!isDragging) return; xCur = dragStartXCur + (e.touches[0].clientX - dragStartX); xTgt = xCur; xVel = 0; render(); }, { passive: true });
-    track.addEventListener('touchend',   e => { if (!isDragging) return; isDragging = false; const dx = e.changedTouches[0].clientX - dragStartX; goTo(Math.max(0, Math.min(pos + (dx < -50 ? 1 : dx > 50 ? -1 : 0), loopItems.length - 1))); startTimer(); });
-
-    dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i + 1); clearInterval(timer); startTimer(); }));
-
-    let timer;
-    function startTimer() { clearInterval(timer); timer = setInterval(() => { goTo(Math.min(pos + 1, loopItems.length - 1)); }, AUTOPLAY_DELAY); }
-    outer.addEventListener('mouseenter', () => clearInterval(timer));
-    outer.addEventListener('mouseleave', startTimer);
-
-    // Init
-    xCur = xTgt = -pos * trackOffset();
-    render();
-    startTimer();
-    window.addEventListener('resize', () => {
-      xVel = 0;
-      xCur = xTgt = -pos * trackOffset();
-      render();
-    });
+    nums.forEach(el => statObserver.observe(el));
   })();
+
 
   // ── Map modal ─────────────────────────────────────────────────
   (function() {
@@ -2158,30 +2018,6 @@
     modal.querySelector('.map-modal-close').addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  })();
-</script>
-
-<style>
-  #hero, #hero * {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-  #hero .hero-meta {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-</style>
-<script>
-  (function() {
-    function forceWhite() {
-      document.querySelectorAll('#hero, #hero *').forEach(function(el) {
-        el.style.setProperty('color', '#ffffff', 'important');
-        el.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
-        el.style.setProperty('opacity', '1', 'important');
-      });
-    }
-    forceWhite();
-    window.addEventListener('load', forceWhite);
   })();
 </script>
 </body>
