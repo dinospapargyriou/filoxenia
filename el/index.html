@@ -1259,7 +1259,7 @@
 
   /* Stats: the gold bar draws in */
   .stat-num::before { transform: scaleX(0); transform-origin: left center; transition: transform 0.7s var(--ease) 0.3s; }
-  .stat-row.on .stat-num::before { transform: scaleX(1); }
+  .stat-row.live .stat-num::before { transform: scaleX(1); }
 
   /* Could this be you: photos stay behind the title, the list stays clean */
   #forwho .collage img { opacity: 0.55; filter: grayscale(60%) sepia(8%); }
@@ -1325,6 +1325,102 @@
     #forwho .collage img:nth-child(2) { left: auto; right: 6%; top: 8%; }
     .cta-title { font-size: clamp(1.7rem, 8.6vw, 3rem) !important; }
   }
+  /* ─── POLISH PASS 2 ───────────────────────────────────────────── */
+
+  /* Hero: slow zoom on the photo, the offer and the button up front */
+  #hero { background-image: none; padding-bottom: clamp(3rem, 8vh, 5rem); }
+  .hero-bg {
+    position: absolute; inset: -6% 0; z-index: 0;
+    background: url('https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=1920&q=85') center 40% / cover no-repeat;
+    animation: heroZoom 18s ease-out both;
+    will-change: transform;
+  }
+  @keyframes heroZoom { from { scale: 1.12; } to { scale: 1; } }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  #hero > div:not(.hero-bg) > * { animation: heroIn 0.9s var(--ease) both; }
+  #hero > div:not(.hero-bg) > :nth-child(1) { animation-delay: 0.10s; }
+  #hero > div:not(.hero-bg) > :nth-child(2) { animation-delay: 0.25s; }
+  #hero > div:not(.hero-bg) > :nth-child(3) { animation-delay: 0.45s; }
+  #hero > div:not(.hero-bg) > :nth-child(4) { animation-delay: 0.55s; }
+  #hero > div:not(.hero-bg) > :nth-child(5) { animation-delay: 0.70s; }
+  #hero > div:not(.hero-bg) > :nth-child(6) { animation-delay: 0.85s; }
+  #hero > div:not(.hero-bg) > :nth-child(7) { animation-delay: 1.00s; }
+  .hero-def .hero-cta-row { margin-top: 2rem; }
+  .hero-cta-row .btn-gold { font-size: 1rem; padding: 1.05rem 2.4rem; border-radius: 999px; }
+
+  /* Section titles in the poster face */
+  .why-left, .forwho-left, .stats-left { container-type: inline-size; }
+  h2.title {
+    font-family: "Roboto Flex", var(--font-display);
+    font-weight: 900; font-stretch: 151%;
+    font-variation-settings: "wdth" 151, "wght" 900;
+    text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.08;
+    font-size: clamp(1.5rem, 2.7vw, 3.4rem);
+    font-size: clamp(1.5rem, 9.4cqw, 3.4rem);
+    margin-bottom: 1.5rem;
+  }
+  /* Key words: white, on a gold bar that draws in (same signal as the numbers) */
+  h2.title em {
+    font-family: inherit; font-style: normal; font-size: 1em;
+    color: #FFFFFF;
+    background: linear-gradient(var(--gold), var(--gold)) no-repeat left 0 bottom 0.04em / 0% 0.12em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  /* a fast stroke, replayed each time the title comes on screen */
+  h2.title.ul-live em { background-size: 100% 0.12em; transition: background-size 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) 0.18s; }
+  #stats-h em { white-space: normal; }
+  .deadline-title {
+    font-family: "Roboto Flex", var(--font-display);
+    font-weight: 900; font-stretch: 151%;
+    font-variation-settings: "wdth" 151, "wght" 900;
+    text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.02;
+    font-size: clamp(1.4rem, 4.4vw, 2.8rem);
+    white-space: normal; text-wrap: balance;
+  }
+
+  /* Statement word: every word is anchored to the same baseline */
+  .flip-cur { position: absolute; left: 0; bottom: 0; line-height: 1.04; letter-spacing: -0.01em; }
+
+  /* Numbers: the photos pop in one by one */
+  @keyframes popIn { from { opacity: 0; scale: 0.86; } to { opacity: 1; scale: 1; } }
+  .stats-right.on .photo-collage-grid figure { animation: popIn 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 55ms + 150ms); }
+  .photo-collage-grid figure:nth-child(2)  { --i: 1; }  .photo-collage-grid figure:nth-child(3)  { --i: 2; }
+  .photo-collage-grid figure:nth-child(4)  { --i: 3; }  .photo-collage-grid figure:nth-child(5)  { --i: 4; }
+  .photo-collage-grid figure:nth-child(6)  { --i: 5; }  .photo-collage-grid figure:nth-child(7)  { --i: 6; }
+  .photo-collage-grid figure:nth-child(8)  { --i: 7; }  .photo-collage-grid figure:nth-child(9)  { --i: 8; }
+  .photo-collage-grid figure:nth-child(10) { --i: 9; }  .photo-collage-grid figure:nth-child(11) { --i: 10; }
+  .photo-collage-grid figure:nth-child(12) { --i: 11; }
+
+  /* Story photos: slow zoom on hover */
+  .origin-photo-wide-img { overflow: hidden; }
+  .origin-photo-wide-img img { transition: transform 0.8s var(--ease); }
+  .origin-photo-wide-img:hover img { transform: scale(1.04); }
+
+  /* Footer */
+  footer { display: block; padding: 3.25rem 2rem 2rem; }
+  .footer-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 2.25rem; }
+  .footer-word {
+    display: block; color: #FFFFFF;
+    font-family: "Roboto Flex", var(--font-display);
+    font-weight: 900; font-stretch: 151%;
+    font-variation-settings: "wdth" 151, "wght" 900;
+    text-transform: uppercase; letter-spacing: -0.01em; line-height: 1;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+  }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+    padding-top: 1.25rem; border-top: 1px solid var(--border);
+  }
+  .footer-links { flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+  .footer-links a { color: var(--text-2); }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.056em; text-transform: uppercase; color: var(--text-3); }
+  .footer-right { display: flex; align-items: center; gap: 1.25rem; }
+
+  @media (max-width: 600px) {
+    footer { padding: 2.75rem 1.25rem 1.75rem; }
+    #stats { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -1346,6 +1442,7 @@
 
 <!-- ─────── HERO ─────────────────────────────────────────── -->
 <section id="hero" aria-labelledby="hero-h">
+  <div class="hero-bg" aria-hidden="true"></div>
 
   <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;max-width:640px;width:100%;padding:3rem 2rem;">
     <h1 style="font-family:'GFS Didot',Georgia,serif;font-size:clamp(5rem,20vw,14rem);font-weight:400;color:white;line-height:1;letter-spacing:0.02em;">Φιλοξενία</h1>
@@ -1357,6 +1454,9 @@
       Ελληνική λέξη · Αρχαία ρίζα<br>
       <span style="color:white;">φίλος (φίλος) + ξένος (ξένος)</span><br>
       <span style="color:white;">Κυριολεκτικά: “αγάπη για τον ξένο”</span>
+    </div>
+    <div class="hero-cta-row">
+      <a href="https://forms.fillout.com/t/5S4jtESvhyus" class="btn-gold" target="_blank" rel="noopener">Apply Now<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 
@@ -1383,7 +1483,7 @@
         </div>
         <div class="origin-photo-wide">
           <div class="origin-photo-wide-img">
-            <img src="../dinos-takis-3.png" alt="Ντίνος και Τάκης στο podcast" />
+            <img src="../dinos-takis-3.jpg" alt="Ντίνος και Τάκης στο podcast" />
           </div>
           <p class="origin-photo-caption">3 χρόνια μετά, ακόμα κυνηγάμε το όνειρο...</p>
         </div>
@@ -1426,7 +1526,7 @@
       <div class="why-left r">
         <h2 id="why-sf-h" class="title">Γιατί<br><em>San Francisco</em>;</h2>
         <div class="why-map">
-          <img src="../sf-map.png" alt="Χάρτης Σαν Φρανσίσκο" />
+          <img src="../sf-map.webp" alt="Χάρτης Σαν Φρανσίσκο" />
         </div>
       </div>
 
@@ -1463,18 +1563,18 @@
       </div>
       <div class="stats-right r r2">
         <div class="photo-collage-grid">
-          <figure><img src="../alumni-1.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-2.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-3.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-4.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-5.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-6.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-7.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-8.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-9.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-10.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-11.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
-          <figure><img src="../alumni-12.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" loading="lazy" /></figure>
+          <figure><img src="../alumni-1.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-2.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-3.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-4.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-5.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-6.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-7.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-8.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-9.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-10.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-11.jpg" alt="Απόφοιτος του Philoxenia στο Σαν Φρανσίσκο" /></figure>
+          <figure><img src="../alumni-12.jpg" alt="Απόφοιτοι του Philoxenia στο Σαν Φρανσίσκο" /></figure>
         </div>
       </div>
     </div>
@@ -1575,13 +1675,24 @@
 
 <!-- ─────── FOOTER ────────────────────────────────────────── -->
 <footer>
-  <p class="footer-brand">
-    <span>Philoxenia</span>
-    <span class="footer-by">· A byproduct of <a href="https://hustlehours.com" target="_blank" rel="noopener noreferrer">Hustle Hours</a></span>
-  </p>
-  <div class="lang-toggle" role="group" aria-label="Επιλογή γλώσσας">
-    <a href="/" class="lang-flag" aria-label="Switch to English">🇺🇸</a>
-    <span class="lang-flag active" aria-label="Ελληνικά (τρέχουσα)" aria-current="true">🇬🇷</span>
+  <div class="footer-top">
+    <div class="footer-id">
+      <span class="footer-word">Philoxenia</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/hustle.hours/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/hustle-hours/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/@HustleHoursPodcast" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+    </ul>
+    <div class="footer-right">
+      <span class="footer-copy">© 2026 Hustle Hours</span>
+      <div class="lang-toggle" role="group" aria-label="Επιλογή γλώσσας">
+        <a href="/" class="lang-flag" aria-label="Switch to English">🇺🇸</a>
+        <span class="lang-flag active" aria-label="Ελληνικά (τρέχουσα)" aria-current="true">🇬🇷</span>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -1788,6 +1899,28 @@
     setProgress();
   }
 
+  // Gentle parallax: the hero photo and the photo collages drift as you scroll
+  (function() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const heroBg = document.querySelector('.hero-bg');
+    const groups = [...document.querySelectorAll('#forwho .collage, #cta .collage')]
+      .map(c => ({ el: c, imgs: [...c.querySelectorAll('img')] }));
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = innerHeight;
+      if (heroBg && scrollY < vh * 1.2) heroBg.style.translate = '0 ' + (scrollY * 0.22).toFixed(1) + 'px';
+      groups.forEach(g => {
+        const r = g.el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh;
+        g.imgs.forEach((img, i) => { img.style.translate = '0 ' + (p * (i % 2 ? -26 : 34)).toFixed(1) + 'px'; });
+      });
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.r');
   const io = new IntersectionObserver(
@@ -1824,35 +1957,52 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-    // One size for every word: the longest one fills the width.
+    // Wide screens: one size for every word, the longest fills the width.
+    // Phones: each word fills the width on its own, up to a cap.
+    const words = have.concat(lack);
+    let cur = box.querySelector('.flip-cur');
+    let sizes = null;
+    const sizeOf = (el, word) => { el.style.fontSize = sizes && sizes[word] ? sizes[word] + 'px' : ''; };
+
     function fit() {
+      const avail = box.clientWidth;
+      if (!(avail > 0)) return;
       const probe = document.createElement('span');
-      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;left:0;top:0';
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:-0.01em;left:0;top:0';
       box.appendChild(probe);
-      let max = 0;
-      have.concat(lack).forEach(w => {
-        probe.textContent = w;
-        max = Math.max(max, probe.getBoundingClientRect().width);
-      });
-      probe.remove();
-      if (max > 0 && box.clientWidth > 0) {
-        box.style.fontSize = Math.min(150, Math.floor(box.clientWidth / max * 100 * 0.985)) + 'px';
+      const widthAt = (w, px) => { probe.style.fontSize = px + 'px'; probe.textContent = w; return probe.getBoundingClientRect().width; };
+      // This font changes its proportions with size, so measure once more at the size we land on.
+      const fill = (w, cap) => {
+        let s = Math.min(cap, Math.floor(avail / widthAt(w, 100) * 100 * 0.985));
+        if (s < cap) s = Math.min(cap, Math.floor(avail / widthAt(w, s) * s * 0.985));
+        return s;
+      };
+      if (window.innerWidth <= 600) {
+        const cap = Math.floor(avail * 0.21);
+        let tallest = 0;
+        sizes = {};
+        words.forEach(w => { sizes[w] = fill(w, cap); tallest = Math.max(tallest, sizes[w]); });
+        box.style.fontSize = tallest + 'px';
+      } else {
+        sizes = null;
+        box.style.fontSize = Math.min.apply(null, words.map(w => fill(w, 150))) + 'px';
       }
+      probe.remove();
+      if (cur) sizeOf(cur, cur.textContent);
     }
     fit();
     window.addEventListener('resize', fit);
     if (document.fonts) {
       // The wide heavy face can arrive after the first measure.
-      document.fonts.load('900 100px "Roboto Flex"', have.concat(lack).join(' ').toUpperCase()).then(fit, () => {});
+      document.fonts.load('900 100px "Roboto Flex"', words.join(' ').toUpperCase()).then(fit, () => {});
       document.fonts.addEventListener('loadingdone', fit);
     }
 
-    let cur = box.querySelector('.flip-cur');
     async function swap(word, gold) {
       const next = document.createElement('span');
       next.className = 'flip-cur' + (gold ? ' gold' : '');
       next.textContent = word;
-      next.style.cssText = 'position:absolute;left:0;top:0';
+      sizeOf(next, word);
       box.appendChild(next);
       cur.animate(
         reduce ? [{ opacity: 1 }, { opacity: 0 }]
@@ -1865,7 +2015,6 @@
         { duration: 520, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' }
       ).finished;
       cur.remove();
-      next.style.cssText = '';
       cur = next;
     }
 
@@ -2093,16 +2242,22 @@
     requestAnimationFrame(updateCountdown);
   })();
 
-  // ── Stat count-up ─────────────────────────────────────────────
+  // ── Stat count-up: replays every time the numbers come back on screen ──
   (function() {
     const nums = document.querySelectorAll('.stat-num');
     if (!nums.length) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function animateCount(el) {
+    function play(el) {
       const target = parseInt(el.dataset.target, 10) || 0;
+      const row = el.closest('.stat-row');
+      if (row) row.classList.add('live');
+      if (reduce) { el.textContent = target; return; }
+      const run = el._run = (el._run || 0) + 1;
       const duration = 1400;
       const start = performance.now();
       function tick(now) {
+        if (el._run !== run) return;
         const p = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(eased * target);
@@ -2110,19 +2265,40 @@
       }
       requestAnimationFrame(tick);
     }
+    function reset(el) {
+      el._run = (el._run || 0) + 1;   // stops a count that is still running
+      el.textContent = '0';
+      const row = el.closest('.stat-row');
+      if (row) row.classList.remove('live');
+    }
 
     const statObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          statObserver.unobserve(entry.target);
+        const el = entry.target;
+        if (entry.intersectionRatio >= 0.4) {
+          if (!el._shown) { el._shown = true; play(el); }
+        } else if (!entry.isIntersecting && el._shown) {
+          el._shown = false;
+          if (!reduce) reset(el);
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: [0, 0.4] });
 
     nums.forEach(el => statObserver.observe(el));
   })();
 
+  // ── Title underlines: a fast stroke each time a title comes on screen ──
+  (function() {
+    const titles = document.querySelectorAll('h2.title');
+    if (!titles.length) return;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.intersectionRatio >= 0.6) entry.target.classList.add('ul-live');
+        else if (!entry.isIntersecting) entry.target.classList.remove('ul-live');
+      });
+    }, { threshold: [0, 0.6] });
+    titles.forEach(t => io.observe(t));
+  })();
 
   // ── Map modal ─────────────────────────────────────────────────
   (function() {
@@ -2131,7 +2307,7 @@
     modal.innerHTML = `
       <button class="map-modal-close" aria-label="Κλείσιμο">✕</button>
       <div class="map-modal-inner">
-        <img src="../sf-map.png" alt="Χάρτης Σαν Φρανσίσκο" />
+        <img src="../sf-map.webp" alt="Χάρτης Σαν Φρανσίσκο" />
       </div>`;
     document.body.appendChild(modal);
 
