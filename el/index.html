@@ -1215,11 +1215,122 @@
     display: inline-block;
     will-change: opacity, filter;
   }
+  /* ─── POLISH PASS ─────────────────────────────────────────────── */
+
+  /* Scroll progress line */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 600;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left center;
+    pointer-events: none;
+  }
+
+  /* Nav: Apply pill, always in reach */
+  .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+  .nav-apply {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--gold); color: #07070D;
+    font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.01em;
+    padding: 0.55rem 1rem; border-radius: 999px; white-space: nowrap;
+    transition: background 200ms;
+  }
+  .nav-apply:hover { background: var(--gold-bright); }
+  .nav-apply svg { width: 13px; height: 13px; }
+  .nav-apply svg, .btn-gold svg { transition: transform 220ms var(--ease); }
+  .nav-apply:hover svg, .btn-gold:hover svg { transform: translateX(4px); }
+  .btn-gold:hover { box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
+
+  /* Hero: lighter in the middle, and the photo fades into the page */
+  #hero::before {
+    background: linear-gradient(180deg, rgba(5,3,15,0.82) 0%, rgba(5,3,15,0.60) 30%, rgba(5,3,15,0.68) 70%, rgba(5,3,15,0.84) 100%);
+  }
+  #hero {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+  }
+  .def-text { color: rgba(255,255,255,0.86); }
+
+  /* Section dividers: a gold hairline that fades at both ends */
+  #statement, #why-sf, #stats, #forwho, #apply, #deadline, footer {
+    border: 0;
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, rgba(212,168,67,0) 0%, rgba(212,168,67,0.4) 50%, rgba(212,168,67,0) 100%) 1;
+  }
+
+  /* Stats: the gold bar draws in */
+  .stat-num::before { transform: scaleX(0); transform-origin: left center; transition: transform 0.7s var(--ease) 0.3s; }
+  .stat-row.on .stat-num::before { transform: scaleX(1); }
+
+  /* Could this be you: photos stay behind the title, the list stays clean */
+  #forwho .collage img { opacity: 0.55; filter: grayscale(60%) sepia(8%); }
+  #forwho .forwho-item { padding: 1.05rem 0; }
+  #forwho .forwho-item .idx { color: var(--gold); font-size: 0.72rem; padding-top: 0.35rem; }
+  #forwho .forwho-item .txt { font-size: 1.0625rem; text-shadow: none; }
+  #forwho .forwho-item .txt strong { text-shadow: none; }
+  @media (min-width: 901px) {
+    #forwho .collage {
+      -webkit-mask-image: linear-gradient(to right, #000 0, #000 34%, transparent 47%);
+              mask-image: linear-gradient(to right, #000 0, #000 34%, transparent 47%);
+    }
+    #forwho .collage img:nth-child(1) { top: 7%;  bottom: auto; left: 3%;  right: auto; }
+    #forwho .collage img:nth-child(2) { top: 46%; bottom: auto; left: 11%; right: auto; }
+    #forwho .collage img:nth-child(3) { top: 5%;  bottom: auto; left: 21%; right: auto; }
+    #forwho .collage img:nth-child(4) { top: auto; bottom: 5%;  left: 29%; right: auto; }
+    #forwho .collage img:nth-child(5) { top: auto; bottom: 7%;  left: -2%; right: auto; }
+  }
+  @media (max-width: 900px) {
+    #forwho .collage {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 28%, transparent 42%);
+              mask-image: linear-gradient(to bottom, #000 0, #000 28%, transparent 42%);
+    }
+    #forwho .collage img:nth-child(1) { top: 5%;  bottom: auto; left: 3%;  right: auto; }
+    #forwho .collage img:nth-child(2) { top: 9%;  bottom: auto; left: 24%; right: auto; }
+    #forwho .collage img:nth-child(3) { top: 4%;  bottom: auto; left: 45%; right: auto; }
+    #forwho .collage img:nth-child(4) { top: 10%; bottom: auto; left: 65%; right: auto; }
+    #forwho .collage img:nth-child(5) { top: 6%;  bottom: auto; left: 84%; right: auto; }
+  }
+
+  /* CTA: poster title, calmer photos, bigger button */
+  .cta-inner { max-width: 980px; }
+  .cta-title {
+    font-family: "Roboto Flex", var(--font-display);
+    font-weight: 900; font-stretch: 151%;
+    font-variation-settings: "wdth" 151, "wght" 900;
+    letter-spacing: -0.01em; line-height: 0.98;
+    font-size: clamp(2rem, 7vw, 6.25rem);
+    margin-bottom: 1.1rem;
+  }
+  #cta .collage::after {
+    background: radial-gradient(ellipse 62% 72% at 50% 50%, rgba(3,14,9,0.80) 0%, rgba(3,14,9,0.50) 62%, rgba(3,14,9,0.28) 100%);
+  }
+  #cta .cta-subtitle { color: rgba(255,255,255,0.92); }
+  .cta-buttons .btn-gold { font-size: 1rem; padding: 1.05rem 2.4rem; border-radius: 999px; }
+
+  /* Countdown: same voice as the numbers */
+  .countdown { color: #FFFFFF; }
+  .days-large { font-family: var(--font-stat); font-stretch: 125%; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(4rem, 15vw, 8rem); }
+  .fraction-container { height: clamp(4rem, 15vw, 8rem); min-width: clamp(6.6rem, 21vw, 12.4rem); }
+  .days-fraction { font-family: var(--font-mono); font-weight: 500; letter-spacing: -0.02em; color: var(--gold-bright); font-size: clamp(1.3rem, 4.2vw, 2.5rem); }
+  .days-label { color: rgba(242,237,224,0.6); }
+
+  /* Footer: who is behind it */
+  .footer-brand .footer-by { color: var(--text-3); margin-left: 0.5rem; }
+  .footer-brand .footer-by a { color: var(--text-2); transition: color 200ms; }
+  .footer-brand .footer-by a:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .nav-byproduct { display: none; }
+    #forwho .collage img { opacity: 0.5; }
+    #forwho .collage img:nth-child(1) { left: 6%; }
+    #forwho .collage img:nth-child(2) { left: auto; right: 6%; top: 8%; }
+    .cta-title { font-size: clamp(1.7rem, 8.6vw, 3rem) !important; }
+  }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <!-- ─────── NAV ─────────────────────────────────────────── -->
 <nav id="nav" aria-label="Κύρια πλοήγηση">
@@ -1227,7 +1338,10 @@
     <span class="sup">Hustle Hours</span>
     <span class="name">PHILOXENIA</span>
   </a>
-  <span class="nav-byproduct">A byproduct of <a href="https://hustlehours.com" class="nav-hh-link" target="_blank" rel="noopener noreferrer">Hustle Hours</a></span>
+  <div class="nav-right">
+    <span class="nav-byproduct">A byproduct of <a href="https://hustlehours.com" class="nav-hh-link" target="_blank" rel="noopener noreferrer">Hustle Hours</a></span>
+    <a href="https://forms.fillout.com/t/5S4jtESvhyus" class="nav-apply" target="_blank" rel="noopener">Apply Now<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
 </nav>
 
 <!-- ─────── HERO ─────────────────────────────────────────── -->
@@ -1463,6 +1577,7 @@
 <footer>
   <p class="footer-brand">
     <span>Philoxenia</span>
+    <span class="footer-by">· A byproduct of <a href="https://hustlehours.com" target="_blank" rel="noopener noreferrer">Hustle Hours</a></span>
   </p>
   <div class="lang-toggle" role="group" aria-label="Επιλογή γλώσσας">
     <a href="/" class="lang-flag" aria-label="Switch to English">🇺🇸</a>
@@ -1660,6 +1775,18 @@
   // Navbar scroll
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  // Scroll progress line
+  const progressEl = document.getElementById('scroll-progress');
+  if (progressEl) {
+    const setProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progressEl.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    };
+    window.addEventListener('scroll', setProgress, { passive: true });
+    window.addEventListener('resize', setProgress);
+    setProgress();
+  }
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.r');
